@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anu's Coffee Shop</title>
+  <style>
+    :root {
+      --coffee: #5b3424;
+      --coffee-dark: #2d1b14;
+      --cream: #fff8ef;
+      --caramel: #c58a52;
+      --text: #33241d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, sans-serif; color: var(--text); background: var(--cream); line-height: 1.6; }
+    header {
+      background: rgba(45, 27, 20, .96); color: white; padding: 15px 7%;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: .4px; }
+    .logo span { color: #e7b77f; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-size: .95rem; }
+    nav a:hover { color: #e7b77f; }
+    .hero {
+      min-height: 470px; padding: 80px 7%; display: flex; align-items: center;
+      color: white; background: linear-gradient(90deg, rgba(34,19,13,.88), rgba(34,19,13,.25)),
+      url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85') center/cover;
+    }
+    .hero-content { max-width: 600px; }
+    .eyebrow { color: #f0c28e; text-transform: uppercase; letter-spacing: 3px; font-size: .8rem; font-weight: bold; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.08; margin: 14px 0; }
+    .hero p { max-width: 480px; font-size: 1.08rem; margin-bottom: 26px; }
+    .btn { display: inline-block; border: 0; border-radius: 25px; padding: 12px 24px; background: var(--caramel); color: #24150f; font-weight: bold; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: #e0ad76; }
+    section { padding: 65px 7%; }
+    .section-title { text-align: center; margin-bottom: 34px; }
+    .section-title p { color: #8b6b58; }
+    h2 { font-size: 2rem; color: var(--coffee); margin-bottom: 6px; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 38px; }
+    .about img { width: 100%; height: 320px; object-fit: cover; border-radius: 16px; }
+    .about p { margin: 12px 0 20px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .menu-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px #4a2c1712; }
+    .menu-card img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .menu-info { padding: 17px; }
+    .menu-info h3 { color: var(--coffee); }
+    .menu-info p { color: #78665b; font-size: .92rem; min-height: 45px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .price { font-weight: bold; color: var(--coffee); font-size: 1.1rem; }
+    .add-btn { border: 0; background: var(--coffee); color: white; border-radius: 18px; padding: 8px 14px; cursor: pointer; }
+    .add-btn:hover { background: var(--caramel); color: #24150f; }
+    .order-area { max-width: 720px; margin: auto; background: white; padding: 28px; border-radius: 16px; box-shadow: 0 5px 20px #4a2c1712; }
+    .cart-line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee2d7; }
+    .total { text-align: right; font-size: 1.2rem; font-weight: bold; margin: 16px 0; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+    input, textarea { width: 100%; padding: 12px; border: 1px solid #dfd1c5; border-radius: 8px; font: inherit; background: #fffdfa; }
+    textarea { grid-column: 1 / -1; min-height: 80px; resize: vertical; }
+    form button { grid-column: 1 / -1; }
+    .notice { margin-top: 12px; color: #28643b; font-weight: bold; }
+    .contact { text-align: center; background: #f1e4d6; }
+    footer { text-align: center; padding: 22px; background: var(--coffee-dark); color: #f8e9da; }
+    @media (max-width: 760px) {
+      header { flex-direction: column; }
+      nav { justify-content: center; gap: 14px; }
+      .about { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { min-height: 410px; }
+    }
+    @media (max-width: 500px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      form { grid-template-columns: 1fr; }
+      textarea, form button { grid-column: auto; }
+      section { padding: 48px 6%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">☕ ANU'S <span>COFFEE SHOP</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#order">Order</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Freshly brewed happiness</div>
+        <h1>Your happy place for coffee.</h1>
+        <p>Take a little break, enjoy a delicious cup, and make every moment special at Anu's Coffee Shop.</p>
+        <a class="btn" href="#menu">Explore our menu</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" alt="Coffee being prepared in a cafe">
+        <div>
+          <div class="eyebrow">A little about us</div>
+          <h2>Made with love, served with warmth.</h2>
+          <p>Welcome to Anu's Coffee Shop! We bring together comforting flavours, freshly prepared drinks, and a cosy atmosphere. Whether you are meeting friends, studying, or taking a quiet break, there is always a place for you here.</p>
+          <a class="btn" href="#order">Order your favourite</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-title">
+        <div class="eyebrow">Sip something special</div>
+        <h2>Our Coffee Menu</h2>
+        <p>Fresh favourites for every coffee mood.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=85" alt="Hot cappuccino">
+          <div class="menu-info"><h3>Cappuccino</h3><p>Espresso topped with creamy steamed milk foam.</p><div class="price-row"><span class="price">₹120</span><button class="add-btn" onclick="addToCart('Cappuccino',120)">Add</button></div></div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85" alt="Iced coffee">
+          <div class="menu-info"><h3>Cold Coffee</h3><p>Chilled, smooth coffee for a refreshing break.</p><div class="price-row"><span class="price">₹140</span><button class="add-btn" onclick="addToCart('Cold Coffee',140)">Add</button></div></div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=85" alt="Latte in a cup">
+          <div class="menu-info"><h3>Café Latte</h3><p>Rich espresso blended with silky steamed milk.</p><div class="price-row"><span class="price">₹130</span><button class="add-btn" onclick="addToCart('Café Latte',130)">Add</button></div></div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=85" alt="Espresso coffee">
+          <div class="menu-info"><h3>Espresso</h3><p>A bold, rich coffee shot for true coffee lovers.</p><div class="price-row"><span class="price">₹90</span><button class="add-btn" onclick="addToCart('Espresso',90)">Add</button></div></div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85" alt="Mocha coffee">
+          <div class="menu-info"><h3>Chocolate Mocha</h3><p>A lovely mix of coffee, milk, and chocolate.</p><div class="price-row"><span class="price">₹160</span><button class="add-btn" onclick="addToCart('Chocolate Mocha',160)">Add</button></div></div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1551024506-0ccc7a9a9e4e?auto=format&fit=crop&w=800&q=85" alt="Fresh pastry">
+          <div class="menu-info"><h3>Choco Muffin</h3><p>A soft chocolate treat to enjoy with your coffee.</p><div class="price-row"><span class="price">₹80</span><button class="add-btn" onclick="addToCart('Choco Muffin',80)">Add</button></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="section-title"><div class="eyebrow">Your order</div><h2>Place an Order</h2><p>Add items from the menu, then enter your details.</p></div>
+      <div class="order-area">
+        <h3>Your Cart</h3>
+        <div id="cart"><p>Your cart is empty. Add something tasty from the menu!</p></div>
+        <div class="total" id="total">Total: ₹0</div>
+        <form id="orderForm">
+          <input id="customerName" type="text" placeholder="Your name" required>
+          <input id="phone" type="tel" placeholder="Phone number" pattern="[0-9]{10}" maxlength="10" required>
+          <textarea id="address" placeholder="Pickup or delivery details" required></textarea>
+          <button class="btn" type="submit">Submit Order</button>
+        </form>
+        <p id="message" class="notice" role="status"></p>
+        <p style="font-size:.82rem;color:#806e62;margin-top:10px">Demo project: orders are shown on this page only. Connect a backend/database to store real orders.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="eyebrow">Come say hello</div>
+      <h2>Visit Anu's Coffee Shop</h2>
+      <p>Good coffee. Good mood. Great moments.</p>
+      <p style="margin-top:10px">Email: hello@anuscoffeeshop.example | Phone: +91 00000 00000</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Anu's Coffee Shop. Made with ☕ and love.</footer>
+
+  <script>
+    const cart = [];
+    function addToCart(name, price) {
+      const item = cart.find(product => product.name === name);
+      if (item) item.quantity += 1;
+      else cart.push({ name, price, quantity: 1 });
+      renderCart();
+      document.getElementById('message').textContent = '';
+    }
+    function changeQuantity(name, amount) {
+      const index = cart.findIndex(item => item.name === name);
+      if (index < 0) return;
+      cart[index].quantity += amount;
+      if (cart[index].quantity <= 0) cart.splice(index, 1);
+      renderCart();
+    }
+    function renderCart() {
+      const cartElement = document.getElementById('cart');
+      if (cart.length === 0) {
+        cartElement.innerHTML = '<p>Your cart is empty. Add something tasty from the menu!</p>';
+      } else {
+        cartElement.innerHTML = cart.map(item => `
+          <div class="cart-line">
+            <span>${item.name} × ${item.quantity}</span>
+            <span>₹${item.price * item.quantity}
+              <button aria-label="Remove one ${item.name}" onclick="changeQuantity('${item.name}',-1)">−</button>
+              <button aria-label="Add one ${item.name}" onclick="changeQuantity('${item.name}',1)">+</button>
+            </span>
+          </div>`).join('');
+      }
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      document.getElementById('total').textContent = `Total: ₹${total}`;
+    }
+    document.getElementById('orderForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (cart.length === 0) {
+        document.getElementById('message').textContent = 'Please add at least one item to your cart.';
+        return;
+      }
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const items = cart.map(item => `${item.name} x ${item.quantity}`).join(', ');
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      document.getElementById('message').textContent =
+        `Thank you, ${name}! Demo order received: ${items}. Total ₹${total}. Contact: ${phone}. Details: ${address}.`;
+      cart.length = 0;
+      renderCart();
+      this.reset();
+    });
+  </script>
+</body>
+</html>
